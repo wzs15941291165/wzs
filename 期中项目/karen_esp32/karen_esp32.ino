@@ -19,9 +19,9 @@
 #include <math.h>
 
 // ======================= 改这三行 =======================
-const char *WIFI_SSID = "pilaobandeqizi";
-const char *WIFI_PASS = "88888888";
-const char *SERVER    = "http://10.20.25.165:8000";   // 电脑 IP + 端口
+const char *WIFI_SSID = "YOUR_WIFI_SSID";
+const char *WIFI_PASS = "YOUR_WIFI_PASSWORD";
+const char *SERVER    = "http://YOUR_SERVER_IP:8000";   // 电脑 IP + 端口
 // =======================================================
 
 // ----------------------- 引脚（经典 ESP32 DevKit V1） -----------------------

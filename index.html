@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="王子硕的从代码到实物课程记录：3D 设计、电子焊接、C 语言、ESP32 嵌入式项目。">
+  <meta name="theme-color" content="#f6f2e8">
+  <title>王子硕 · 从代码到实物</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317262b'/%3E%3Ctext x='32' y='45' font-family='serif' font-size='38' text-anchor='middle' fill='%23fff6e7'%3EW%3C/text%3E%3C/svg%3E">
+</head>
+<body id="top">
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="王子硕的课程记录，回到顶部">
+      <span class="brand-mark">W</span>
+      <span class="brand-text">从代码到实物<small>WANG ZISHUO / MAKER LOG</small></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="#directory">目录</a>
+      <a href="#midterm">中期项目</a>
+      <a href="#final">期末项目</a>
+      <a class="nav-cta" href="https://gitee.com/wzs1112/wzs" target="_blank" rel="noopener">Gitee ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> 从代码到实物 · 2026 秋季学期</p>
+        <h1>把想法，<br><em>做成真东西。</em></h1>
+        <p class="lead">我是王子硕，西南交通大学集成电路学院大功率半导体一班的大一学生。这里记录我这学期从 3D 设计、焊接、C 语言到 ESP32 项目，一点点把东西做出来的过程。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#directory">看学期记录 <span>↓</span></a>
+          <a class="btn btn-ghost" href="#midterm">中期项目：凯伦机器人</a>
+        </div>
+        <ul class="meta-list" aria-label="个人信息">
+          <li><span>学号</span><strong>20261127710</strong></li>
+          <li><span>学院</span><strong>集成电路学院</strong></li>
+          <li><span>班级</span><strong>大功率半导体一班</strong></li>
+          <li><span>更新</span><strong>2026-12-18</strong></li>
+        </ul>
+      </div>
+      <aside class="hero-card" aria-label="个人名片">
+        <div class="card-top"><span class="window-dots"><i></i><i></i><i></i></span><span>maker.log</span></div>
+        <pre><code><span class="c-key">student</span>  = <span class="c-str">"王子硕"</span>;
+<span class="c-key">school</span>   = <span class="c-str">"西南交通大学"</span>;
+<span class="c-key">major</span>    = <span class="c-str">"大功率半导体"</span>;
+<span class="c-key">status</span>   = <span class="c-str">"learning by building"</span>;
+<span class="c-key">focus</span>    = [<span class="c-str">"ESP32"</span>, <span class="c-str">"C"</span>, <span class="c-str">"3D"</span>];
+<span class="c-comment">// 继续折腾中...</span><span class="cursor"></span></code></pre>
+        <div class="hero-card-footer">
+          <span class="pill">3D / Fusion 360</span>
+          <span class="pill">ESP32 / C</span>
+          <span class="pill">动手派</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" id="directory">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <span class="section-index">01 / DIRECTORY</span>
+            <h2>本学期记录</h2>
+          </div>
+          <p>14 个小节，按课程进度整理。点击卡片跳到对应内容，重点项目有单独的展开页。</p>
+        </div>
+        <div class="directory-grid">
+          <a class="dir-card" href="#lesson-0"><span class="dir-num">00</span><h3>个人简介</h3><p>我是谁，为什么选这门课</p><span class="dir-arrow">↘</span></a>
+          <a class="dir-card" href="#lesson-1"><span class="dir-num">01</span><h3>什么是创客</h3><p>对“自己动手定义问题”的理解</p><span class="dir-arrow">↘</span></a>
+          <a class="dir-card" href="#lesson-2"><span class="dir-num">02</span><h3>Git 项目管理</h3><p>用一个仓库记录每次迭代</p><span class="dir-arrow">↘</span></a>
+          <a class="dir-card" href="#lesson-3"><span class="dir-num">03</span><h3>3D 设计</h3><p>Fusion 360：戒指与笔筒</p><span class="dir-arrow">↘</span></a>
+          <a class="dir-card" href="#lesson-4"><span class="dir-num">04</span><h3>3D 打印</h3><p>从模型到实体：切片与首层</p><span class="dir-arrow">↘</span></a>
+          <a class="dir-card" href="#lesson-5"><span class="dir-num">05</span><h3>电子焊接</h3><p>烙铁、焊点与通断检查</p><span class="dir-arrow">↘</span></a>
+          <a class="dir-card" href="#lesson-6"><span class="dir-num">06</span><h3>C 语言入门</h3><p>黑马 Windows 课程与二级备考</p><span class="dir-arrow">↘</span></a>
+          <a class="dir-card" href="#lesson-7"><span class="dir-num">07</span><h3>嵌入式与计算</h3><p>ESP32：blink、串口与 I2S</p><span class="dir-arrow">↘</span></a>
+          <a class="dir-card" href="#lesson-8"><span class="dir-num">08</span><h3>电机项目</h3><p>STM32 寻迹小车与 PWM 调速</p><span class="dir-arrow">↘</span></a>
+          <a class="dir-card featured" href="#midterm"><span class="dir-num">09</span><h3>中期创客项目</h3><p>凯伦 · 桌面对话机器人</p><span class="dir-arrow">↘</span></a>
+          <a class="dir-card" href="#lesson-10"><span class="dir-num">10</span><h3>PCB 设计</h3><p>嘉立创 EDA：原理图与板框</p><span class="dir-arrow">↘</span></a>
+          <a class="dir-card" href="#lesson-11"><span class="dir-num">11</span><h3>讲座与企业参观</h3><p>半导体产业链与工程现场</p><span class="dir-arrow">↘</span></a>
+          <a class="dir-card" href="#lesson-12"><span class="dir-num">12</span><h3>激光切割</h3><p>DXF、开窗与装配公差</p><span class="dir-arrow">↘</span></a>
+          <a class="dir-card featured" href="#final"><span class="dir-num">13</span><h3>期末创新项目</h3><p>传送带触控屏换挡控制（进行中）</p><span class="dir-arrow">↘</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="lessons">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <span class="section-index">02 / NOTES</span>
+            <h2>学期学习记录</h2>
+          </div>
+          <p>按课程顺序整理的实践笔记。部分章节以学习记录为主，项目细节以仓库中的源文件为准。</p>
+        </div>
+
+        <div class="lesson-list">
+          <article class="lesson reveal" id="lesson-0">
+            <div class="lesson-head"><span class="lesson-num">00</span><div><h3>个人简介</h3><p class="lesson-kicker">我是谁，为什么选这门课</p></div></div>
+            <div class="lesson-body">
+              <p>我叫王子硕，西南交通大学集成电路学院 2026 级<strong>大功率半导体一班</strong>学生。平时对嵌入式、3D 设计和把东西真的做出来很感兴趣。仓库根目录里那段用 C 语言写的自我介绍，就是我给这门课留的开场白：希望通过这门 DIY 动手实践课，为之后的科创竞赛打基础，也积累求职和深造能用得上的实操能力。</p>
+              <p>这学期我想先多练手，在课程里把 3D 设计、焊接、C 语言和 ESP32 项目串起来，做出有趣的小作品；等经验更充足，再去挑战更有实用价值的项目。</p>
+              <ul class="chips"><li>西南交通大学</li><li>集成电路学院</li><li>大功率半导体一班</li><li>2026 级</li></ul>
+            </div>
+          </article>
+
+          <article class="lesson reveal" id="lesson-1">
+            <div class="lesson-head"><span class="lesson-num">01</span><div><h3>什么是创客</h3><p class="lesson-kicker">对“自己动手定义问题”的理解</p></div></div>
+            <div class="lesson-body">
+              <p>对我来说，创客不是把东西堆在一起，而是遇到一个真实的小问题，先做一个能跑起来的最小版本，再多轮迭代。做凯伦时先让屏幕亮起眼睛，再接功放、麦克风、网络，最后才并联全链路；做传送带时先把状态机和手动 STOP 跑通，再补触摸校准、参数掉电保存。</p>
+              <p>这学期最大的习惯是：<strong>每次只改一个变量</strong>。出了问题，先看串口、看灯、看日志，用数据定位，而不是靠反复猜测。</p>
+            </div>
+          </article>
+
+          <article class="lesson reveal" id="lesson-2">
+            <div class="lesson-head"><span class="lesson-num">02</span><div><h3>Git 项目管理</h3><p class="lesson-kicker">用一个仓库记录每次迭代</p></div></div>
+            <div class="lesson-body">
+              <p>我把课程资料、Fusion 360 模型、期中总结和期末工程都放在同一个 Gitee 仓库里管理。每次提交写清楚改了什么，需要回看历史时直接翻提交记录，比翻一堆不同名字的压缩包省心。</p>
+              <p>仓库地址：<a href="https://gitee.com/wzs1112/wzs" target="_blank" rel="noopener">gitee.com/wzs1112/wzs</a>。后续的页面、模型和项目文档也从这个仓库同步。</p>
+            </div>
+          </article>
+
+          <article class="lesson reveal" id="lesson-3">
+            <div class="lesson-head"><span class="lesson-num">03</span><div><h3>3D 设计</h3><p class="lesson-kicker">Fusion 360：戒指与笔筒</p></div></div>
+            <div class="lesson-body">
+              <p>用 Fusion 360 做了戒指和笔筒。笔筒先从简单草图起版，再改壁厚和结构，前后迭代了多个版本，最终版是 <code>bitong_yang_finally</code>。练习了草图约束、拉伸、旋转、倒角这些常用特征。</p>
+              <div class="gallery">
+                <figure><img src="fusion-models/ring-wzs-2026-10-14.png" alt="Fusion 360 绘制的戒指模型" loading="lazy"><figcaption>戒指设计 · 2026-10-14</figcaption></figure>
+                <figure><img src="fusion-models/bitong_yang_finally-2026-10-18.png" alt="笔筒最终版本模型" loading="lazy"><figcaption>笔筒最终版 · 2026-10-18</figcaption></figure>
+                <figure><img src="fusion-models/bitong-2026-10-15-a.png" alt="笔筒早期版本模型" loading="lazy"><figcaption>笔筒早期版本 · 2026-10-15</figcaption></figure>
+              </div>
+              <div class="file-links">
+                <a class="file-link" href="fusion-models/ring-wzs-2026-10-14.f3d">戒指 .f3d</a>
+                <a class="file-link" href="fusion-models/bitong_yang_finally-2026-10-18.f3d">笔筒最终版 .f3d</a>
+                <a class="file-link" href="fusion-models/README.md">模型说明</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="lesson reveal" id="lesson-4">
+            <div class="lesson-head"><span class="lesson-num">04</span><div><h3>3D 打印</h3><p class="lesson-kicker">从模型到实体：切片与首层</p></div></div>
+            <div class="lesson-body">
+              <p>把模型交给切片软件，选材料、层高和支撑，再实际打印验证。课上练了 FDM 打印的基本流程：首层要压好、悬空处要加支撑、装配孔要留出公差。凯伦项目里的 3D 打印外壳由队友按我给出的开孔尺寸制作，我负责固件与最终装配验证。</p>
+              <ul class="chips"><li>FDM</li><li>切片</li><li>首层</li><li>装配公差</li></ul>
+            </div>
+          </article>
+
+          <article class="lesson reveal" id="lesson-5">
+            <div class="lesson-head"><span class="lesson-num">05</span><div><h3>电子焊接</h3><p class="lesson-kicker">烙铁、焊点与通断检查</p></div></div>
+            <div class="lesson-body">
+              <p>回到焊接基本功：电烙铁预热、上锡、控制送锡速度，焊完从侧面看焊点是否润湿、有没有虚焊。工具上用万用表打通断检查；接线前先把地接对、先量电源电压再接板子。这部分属于学习记录，重点是形成稳定的操作习惯和故障排查意识。</p>
+            </div>
+          </article>
+
+          <article class="lesson reveal" id="lesson-6">
+            <div class="lesson-head"><span class="lesson-num">06</span><div><h3>C 语言入门</h3><p class="lesson-kicker">黑马 Windows 课程与二级备考</p></div></div>
+            <div class="lesson-body">
+              <p>C 语言跟的是<strong>黑马程序员的 Windows 课程</strong>，准备接下来参加计算机二级考试。练习了变量、循环、函数、数组、指针和结构体，用 <code>printf</code> 输出调试信息。仓库根目录的 README 就是一段用 C 语言写的自我介绍。</p>
+              <pre class="snippet"><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    printf("集成电路学院大功率半导体一班 王子硕\n");
+    return 0;
+}</code></pre>
+            </div>
+          </article>
+
+          <article class="lesson reveal" id="lesson-7">
+            <div class="lesson-head"><span class="lesson-num">07</span><div><h3>嵌入式与计算</h3><p class="lesson-kicker">ESP32：blink、串口与 I2S</p></div></div>
+            <div class="lesson-body">
+              <p>嵌入式从 ESP32 自检开始：控制 GPIO2 的板载 LED，用 115200 串口输出芯片型号、核心数、Flash 和可用堆。blink 程序把工具链、开发板和串口这三件事一次跑通。之后继续用 ESP32 做 I2S 麦克风、I2S 功放、I2C OLED 和 Wi-Fi HTTP 通信。</p>
+              <pre class="snippet"><code>pinMode(LED_BUILTIN, OUTPUT);
+digitalWrite(LED_BUILTIN, on ? HIGH : LOW);
+Serial.printf("[%6.1f s] tick=%lu  LED=%s\n",
+              millis() / 1000.0,
+              (unsigned long)n++, on ? "ON " : "OFF");</code></pre>
+            </div>
+          </article>
+
+          <article class="lesson reveal" id="lesson-8">
+            <div class="lesson-head"><span class="lesson-num">08</span><div><h3>电机项目</h3><p class="lesson-kicker">STM32 寻迹小车与 PWM 调速</p></div></div>
+            <div class="lesson-body">
+              <p>电机项目是<strong>寻迹小车</strong>。平台用 STM32F103C8T6，Keil MDK + STM32CubeMX，套件工程采用标准库 SPL。电机由 TIM4 四路 PWM（PB6/PB7/PB8/PB9）驱动，ARR 设为 100-1，比较值 70 就是 70% 占空比。调试时先改 <code>main.c</code> 里的占空比参数，再 Build → Download；也重新理解了烧录就是擦除 + 写入。</p>
+              <ul class="chips"><li>STM32F103C8T6</li><li>Keil MDK</li><li>标准库 SPL</li><li>TIM4 PWM</li><li>寻迹小车</li></ul>
+            </div>
+          </article>
+
+          <article class="lesson reveal" id="lesson-10">
+            <div class="lesson-head"><span class="lesson-num">10</span><div><h3>PCB 设计</h3><p class="lesson-kicker">嘉立创 EDA：原理图与板框</p></div></div>
+            <div class="lesson-body">
+              <p>用嘉立创 EDA 标准版练习原理图和 PCB 流程：放置 VCC/GND、电阻、LED，修改属性与封装，画导线和板框，再导入 DXF、做 3D 预览。做过 45×45 mm 头像板的练习，把 LED 和 100Ω 电阻串联在电源与地之间，也熟悉了层管理和 DRC。</p>
+              <ul class="chips"><li>嘉立创 EDA 标准版</li><li>原理图</li><li>PCB 板框</li><li>DXF 丝印</li></ul>
+            </div>
+          </article>
+
+          <article class="lesson reveal" id="lesson-11">
+            <div class="lesson-head"><span class="lesson-num">11</span><div><h3>讲座与企业参观</h3><p class="lesson-kicker">半导体产业链与工程现场</p></div></div>
+            <div class="lesson-body">
+              <p>课程中的讲座和企业参观把视线从桌面拉到了半导体产业链：设计、制造、封装、测试各环节怎样配合，工程师在真实产线里关心什么。作为学习记录，这部分帮我建立了对专业方向的整体认识；后面做项目时，也更愿意去想电源、结构和测试这些工程问题。</p>
+            </div>
+          </article>
+
+          <article class="lesson reveal" id="lesson-12">
+            <div class="lesson-head"><span class="lesson-num">12</span><div><h3>激光切割</h3><p class="lesson-kicker">DXF、开窗与装配公差</p></div></div>
+            <div class="lesson-body">
+              <p>激光切割课重点练了从矢量文件到实物：确认单位、轮廓闭合、孔位和装配公差，准备 DXF 后导入切割软件。期末面板的例子中，我为 2.4 寸 TFT 面板画了两版开窗 DXF（显示有效区开窗 38.0 × 50.2 mm，整块玻璃开窗 43.2 × 60.8 mm），并标注了 4 个 M3 过孔；实际加工前还要用卡尺核对模块尺寸。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section project-section" id="midterm">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <span class="section-index">03 / MIDTERM</span>
+            <h2>中期创客项目</h2>
+          </div>
+          <p>把“听到—思考—说话”这条链路做成一个桌面上看得见、摸得着的小机器人。</p>
+        </div>
+
+        <span class="project-label">中期项目 · 2026</span>
+        <h3 class="project-title">凯伦 · 桌面对话机器人</h3>
+        <p class="project-lede">一个会听、会说、有表情的桌面机器人：ESP32 负责麦克风、屏幕、喇叭和按键，电脑负责语音识别、大模型对话与语音合成。最终的提交版采用经典 ESP32 DevKit V1 + 0.96 寸 I2C OLED；早期也探索过 ESP32-S2 和圆形 GC9A01 屏幕的方案。</p>
+
+        <div class="spec-grid">
+          <div class="spec-card"><span>主控</span><strong>经典 ESP32 DevKit V1（30 针）</strong></div>
+          <div class="spec-card"><span>显示</span><strong>0.96" SSD1306 OLED · U8g2</strong></div>
+          <div class="spec-card"><span>音频</span><strong>INMP441 麦克风 + MAX98357A 功放</strong></div>
+          <div class="spec-card"><span>电脑端</span><strong>Python：识别 / 大模型 / 语音合成</strong></div>
+        </div>
+
+        <div class="flow" aria-label="凯伦工作流程">
+          <div class="flow-step"><span>01</span><strong>按键触发</strong><small>按下按键进入聆听</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><span>02</span><strong>INMP441 录音</strong><small>2 秒，封装成标准 WAV</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><span>03</span><strong>Wi-Fi HTTP POST</strong><small>把音频发给电脑端服务</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><span>04</span><strong>电脑端处理</strong><small>识别 → 大模型 → 合成语音</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><span>05</span><strong>下载播放</strong><small>ESP32 下载 WAV，I2S 功放发声</small></div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <h4>我做了什么</h4>
+            <ul>
+              <li>固件端、电脑端和全部联调由我独立完成；队友负责按尺寸进行 3D 打印外壳。</li>
+              <li>引脚规划、I2S 录音/播放、OLED 表情状态机、Wi-Fi 与 HTTP 通信协议、界面逻辑。</li>
+              <li>OLED 有 5 种状态：待机、聆听、思考、说话、出错。128×64 单色屏幕上画眼睛、眨眼和嘴巴。</li>
+              <li>按“屏幕 → 功放 → 麦克风 → 网络 → 整链”的顺序逐层调试，每次只改一个变量。</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h4>版本与硬件</h4>
+            <ul>
+              <li>经典 ESP32 的 OLED 使用 I2C（SDA=21，SCL=22）；麦克风与功放共用 I2S 的 BCLK/LRCK，再用各自的数据线分开。</li>
+              <li>电脑端服务启动后，ESP32 通过手机热点与它通信；地址和密钥都放在固件/运行环境里，方便现场联调。</li>
+              <li>早期圆形屏幕方案更多是探索；最终以稳定、能调试为优先。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h4 class="subhead">遇到的问题 &amp; 怎么解决</h4>
+        <div class="problem-grid">
+          <div class="problem"><h4>中文路径导致链接失败</h4><p>Windows 用户名带中文，Arduino IDE 的构建目录里出现中文路径，链接器直接报错。后来改用命令行工具配合英文构建目录，问题才解决。</p></div>
+          <div class="problem"><h4>CP2102 串口驱动</h4><p>板子的 CP2102 在设备管理器里显示为未知设备。装好串口驱动后才出现端口，才能正常下载和看串口日志。</p></div>
+          <div class="problem"><h4>麦克风“有数据但听不懂”</h4><p>先打印原始十六进制，发现数据被左移了 12 位；修正后还有严重的直流偏置，导致波形削顶、识别结果变成幻觉。最终在固件里实时减直流，电脑端再加 120Hz 高通与归一化。</p></div>
+          <div class="problem"><h4>在线 TTS 连不上</h4><p>微软在线语音合成接口在国内不稳定，改为调用 Windows 本地语音，并用 SSML 调整语速与音调。</p></div>
+        </div>
+
+        <p class="notice">调试心得：没有一次性接通全部模块，而是先确认屏幕能显示眼睛，靠开机自检音确认功放，再用录音频谱和过零率判断麦克风是否真的收到人声，最后才做端到端对话。</p>
+
+        <div class="file-links">
+          <a class="file-link" href="期中项目/总结">项目总结</a>
+          <a class="file-link" href="期中项目/karen_esp32/karen_esp32.ino">固件源码</a>
+          <a class="file-link" href="期中项目/启动服务.bat">电脑端启动脚本</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section project-section" id="final">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <span class="section-index">04 / FINAL</span>
+            <h2>期末创新项目</h2>
+          </div>
+          <p>把电机、传感器和触摸屏放进同一台机器，做一个会“看物料”的传送带。</p>
+        </div>
+
+        <span class="project-label">期末项目 · 进行中</span>
+        <h3 class="project-title">传送带 · 触控屏换挡控制</h3>
+        <p class="project-lede">一个能自己判断有没有物料的传送带：光电传感器检测不到东西就停，过一会儿试转看看；触控屏切换三挡速度和启停，参数掉电保存。主控是 ESP32-S3，电机由 TB6612FNG 驱动。</p>
+
+        <div class="spec-grid">
+          <div class="spec-card"><span>主控</span><strong>ESP32-S3-N16R8<br>16MB Flash + 8MB PSRAM</strong></div>
+          <div class="spec-card"><span>电机驱动</span><strong>TB6612FNG · 20 kHz PWM</strong></div>
+          <div class="spec-card"><span>检测</span><strong>E18-D80NK 光电传感器</strong></div>
+          <div class="spec-card"><span>人机界面</span><strong>2.8" ILI9341 + XPT2046 触摸</strong></div>
+        </div>
+
+        <div class="flow" aria-label="传送带状态机">
+          <div class="flow-step"><span>RUN</span><strong>自动运行</strong><small>传感器有物，计时清零</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><span>WAIT</span><strong>无物停转</strong><small>持续无物 T_STOP（默认 2.5s）</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><span>PROBE</span><strong>周期试转</strong><small>等 T_RESTART（5s）后转 T_PROBE（2.5s）</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><span>HOLD</span><strong>手动暂停</strong><small>STOP 后电机减速停；START 恢复</small></div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <h4>现在能做到</h4>
+            <ul>
+              <li><strong>GEAR 1 / 2 / 3</strong>：三挡 PWM（110 / 170 / 230，0–255），带软启动和软停止。</li>
+              <li><strong>START / STOP</strong>：启动、暂停自动循环，暂停时电机减速停止。</li>
+              <li><strong>SET</strong>：调整 T_STOP、T_RESTART、T_PROBE，每次 ±0.5s，修改自动保存到 Flash/NVS。</li>
+              <li><strong>触摸校准</strong>：首次上电按四角箭头校准，之后保存；SET 页有 CAL TOUCH 可重新校准。</li>
+              <li>单传感器放在传送带 2/3 处，停机时看不到新物料，靠周期试转或手动按 START。</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h4>接线与电源</h4>
+            <ul>
+              <li>TB6612：PWMA=GPIO4，AIN1=GPIO5，AIN2=GPIO6，STBY=GPIO7；方向固定正转。</li>
+              <li>屏幕 SPI：SCK=12，MOSI=11，MISO=13，CS=10，DC=9，RST=8，BL=14；触摸 T_CS=21，T_IRQ 不接。</li>
+              <li>传感器黑线直连 GPIO15；6V 适配器经 DC-120533A 多路板，SW2 只切断 TB6612 的 VM；板 +5V 给 ESP32 和传感器，板 +3.3V 给 TB6612 的 VCC，屏幕 VCC 接 ESP32 3.3V（需确认屏幕支持 3.3V）。</li>
+              <li>所有 GND 汇总到面包板 GND 轨，轨要短粗、连通。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h4 class="subhead">当前进度与下一步</h4>
+        <div class="two-col">
+          <div class="panel">
+            <h4>已完成</h4>
+            <ul>
+              <li>ESP32-S3 固件：ESP32 core 3.3.10-cn + TFT_eSPI 2.5.44 编译通过。</li>
+              <li>触摸校准、三挡 PWM 软启停、自动状态机、设置页参数保存。</li>
+              <li>2.4 寸 TFT 面板开窗 DXF：有效区 / 整块玻璃两版，含 4 个 M3 孔位。</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h4>下一步</h4>
+            <ul>
+              <li>整机接线与逐级上电检查，确认电机、传感器和屏幕共地。</li>
+              <li>补传感器电平转换、保险丝与总开关，改善安全设计。</li>
+              <li>外壳装配、现场演示与最终视频。</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="notice">安全提醒：E18-D80NK 是 5V 输出，直连 GPIO15 是临时方案，有损坏 GPIO 的风险，答辩前建议补电平转换；样机目前没有保险丝和总开关，确认使用 6V 适配器与 6V 电机，不要堵转。面板开窗尺寸按图片估算，3D 打印前请用卡尺实测模块和孔距。</p>
+
+        <div class="project-media">
+          <figure class="media-card"><img src="assets/img/conveyor-web-preview.png" alt="早期传送带网页控制台界面预览" loading="lazy"><figcaption>早期网页控制台原型：快 → 停 → 慢 → 停，开环时序演示</figcaption></figure>
+          <figure class="media-card"><img src="assets/img/tft24-panel-preview.png" alt="2.4 寸 TFT 面板开窗 DXF 预览" loading="lazy"><figcaption>2.4 寸 TFT 面板开窗 DXF 预览：有效区 38.0×50.2 mm / 整块玻璃 43.2×60.8 mm</figcaption></figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-title">王子硕 · 从代码到实物</p>
+        <p>本页为个人学习记录；部分章节为课程学习记录整理，项目细节以仓库内文件为准。感谢这门课让我把想法一点点做成实物。</p>
+      </div>
+      <div class="footer-meta">
+        <span>最后更新：2026-12-18</span>
+        <a href="https://gitee.com/wzs1112/wzs" target="_blank" rel="noopener">gitee.com/wzs1112/wzs ↗</a>
+        <span>2026 秋季学期 · 集成电路学院</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
