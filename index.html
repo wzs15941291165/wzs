@@ -37,7 +37,7 @@
           <li><span>学号</span><strong>20261127710</strong></li>
           <li><span>学院</span><strong>集成电路学院</strong></li>
           <li><span>班级</span><strong>大功率半导体一班</strong></li>
-          <li><span>更新</span><strong>2026-12-18</strong></li>
+          <li><span>更新</span><strong>2026-12-19</strong></li>
         </ul>
       </div>
       <aside class="hero-card" aria-label="个人名片">
@@ -331,18 +331,18 @@ Serial.printf("[%6.1f s] tick=%lu  LED=%s\n",
             <span class="section-index">04 / FINAL</span>
             <h2>期末创新项目</h2>
           </div>
-          <p>把电机、传感器和触摸屏放进同一台机器，做一个会“看物料”的传送带。</p>
+          <p>把电机、传感器、触摸屏和语音放进同一台机器，做一个会“看物料”的智能传送带。</p>
         </div>
 
-        <span class="project-label">期末项目 · 进行中</span>
-        <h3 class="project-title">传送带 · 触控屏换挡控制</h3>
-        <p class="project-lede">一个能自己判断有没有物料的传送带：光电传感器检测不到东西就停，过一会儿试转看看；触控屏切换三挡速度和启停，参数掉电保存。主控是 ESP32-S3，电机由 TB6612FNG 驱动，界面使用 2.8 寸 ILI9341 + XPT2046 触摸屏。</p>
+        <span class="project-label">期末项目 · Hackathon 小组作品</span>
+        <h3 class="project-title">智能传送带 · 触控屏换挡与语音控制</h3>
+        <p class="project-lede">一个能自己判断有没有物料的传送带：光电传感器检测不到东西就停，过一会儿试转看看；触摸屏切换三档速度和启停，参数掉电保存。主控是 ESP32-S3，电机由 TB6612FNG 驱动，界面使用 2.4 寸 ILI9341 + XPT2046 触摸屏。Hackathon 中，我们小组把项目进一步扩展为“光敏—声控多感知识别综合智能传送带样机”，计划加入语音指令和电脑端监控。</p>
 
         <div class="spec-grid">
           <div class="spec-card"><span>主控</span><strong>ESP32-S3-N16R8<br>16MB Flash + 8MB PSRAM</strong></div>
           <div class="spec-card"><span>电机驱动</span><strong>TB6612FNG · 20 kHz PWM</strong></div>
           <div class="spec-card"><span>检测</span><strong>E18-D80NK 光电传感器</strong></div>
-          <div class="spec-card"><span>人机界面</span><strong>2.8" ILI9341 + XPT2046 触摸</strong></div>
+          <div class="spec-card"><span>人机界面</span><strong>2.4" ILI9341 + XPT2046 触摸</strong></div>
         </div>
 
         <div class="flow" aria-label="传送带状态机">
@@ -375,6 +375,39 @@ Serial.printf("[%6.1f s] tick=%lu  LED=%s\n",
               <li>单传感器放在传送带 2/3 处，停机时看不到新物料，靠周期试转或手动按 START。</li>
             </ul>
           </div>
+        </div>
+
+        <h4 class="subhead">Hackathon 项目设计卡</h4>
+        <div class="two-col">
+          <div class="panel">
+            <h4>问题与核心方案</h4>
+            <p>小组名称：<strong>懒得起组名</strong>；项目名称：<strong>光敏—声控多感知识别综合智能传送带样机</strong>。用户是课程演示过程中的老师和同学，使用场景是实验室桌面上用传送带输送物品。</p>
+            <p>具体问题：人工操作不方便，空载浪费电能，需要更方便的操控。<strong>HMW（How Might We）：</strong>我们如何实现无物停转，又不让物品彻底停在传送带上？</p>
+            <ul>
+              <li>核心方案：ESP32-S3 作主控，控制电机自动启停，操作端多样化。</li>
+              <li>输入：光电传感器、触摸屏、voice 语音指令（电脑端监控）。</li>
+              <li>处理逻辑：起点光电检测物体 → 持续无物停 → 续转（防卡物）→ 停（重复）；电脑端设定与触屏共用控制函数。</li>
+              <li>输出反馈：电机启停与三档、触屏显示、电脑端界面。</li>
+              <li>MVP（最小可行产品）：能实现基本逻辑的样机，暂不做称重分拣。</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h4>器件、结构与两天计划</h4>
+            <ul>
+              <li>电子器件：ESP32-S3、减速电机、传送带、光电传感器、2.4 寸触摸屏、麦克风。</li>
+              <li>结构材料：传送带主体、元件保护盒、传感器支架、M3 螺丝；3D 打印主体和保护盒，焊接模块引脚与船型开关接线。</li>
+              <li>最大风险：现场演示时语音识别依赖热点，网速有限；备用方案是语音失效时只用触摸屏按钮。</li>
+              <li>第一天目标：跑通传送带及语音识别，外壳建模；第二天目标：加装电脑监控及控制、美化。</li>
+              <li>五人分工：固件、接线、语音服务、3D 建模、文档与装配等；未来迭代方向是加装测速、称重和舵机分拣。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h4 class="subhead">Hackathon 现场</h4>
+        <div class="project-media">
+          <figure class="media-card"><img src="assets/img/hackathon-design-card.jpg" alt="Hackathon 项目设计卡 BF-26" loading="lazy"><figcaption>Hackathon 项目设计卡 BF-26：小组名称、HMW、输入输出、两天目标和分工</figcaption></figure>
+          <figure class="media-card"><img src="assets/img/conveyor-workspace.jpg" alt="传送带样机和面包板接线现场" loading="lazy"><figcaption>实验室桌面上的传送带样机、触摸屏、传感器与面包板接线现场</figcaption></figure>
+          <figure class="media-card"><img src="assets/img/hackathon-team.jpg" alt="Hackathon 小组现场合影" loading="lazy"><figcaption>2026-12-19 Hackathon 小组现场合影</figcaption></figure>
         </div>
 
         <h4 class="subhead">自动逻辑与参数</h4>
@@ -461,7 +494,7 @@ Serial.printf("[%6.1f s] tick=%lu  LED=%s\n",
         <p>本页为个人学习记录；部分章节为课程学习记录整理，项目细节以仓库内文件为准。感谢这门课让我把想法一点点做成实物。</p>
       </div>
       <div class="footer-meta">
-        <span>最后更新：2026-12-18</span>
+        <span>最后更新：2026-12-19</span>
         <a href="https://github.com/wzs15941291165/wzs" target="_blank" rel="noopener">github.com/wzs15941291165/wzs ↗</a>
         <span>2026 秋季学期 · 集成电路学院</span>
       </div>
