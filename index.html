@@ -37,7 +37,7 @@
           <li><span>学号</span><strong>20261127710</strong></li>
           <li><span>学院</span><strong>集成电路学院</strong></li>
           <li><span>班级</span><strong>大功率半导体一班</strong></li>
-          <li><span>更新</span><strong>2026-12-19</strong></li>
+          <li><span>更新</span><strong>2026-12-20</strong></li>
         </ul>
       </div>
       <aside class="hero-card" aria-label="个人名片">
@@ -316,6 +316,11 @@ Serial.printf("[%6.1f s] tick=%lu  LED=%s\n",
 
         <p class="notice">调试心得：没有一次性接通全部模块，而是先确认屏幕能显示眼睛，靠开机自检音确认功放，再用录音频谱和过零率判断麦克风是否真的收到人声，最后才做端到端对话。</p>
 
+        <h4 class="subhead">中期项目合照</h4>
+        <div class="project-media">
+          <figure class="media-card"><img src="assets/img/midterm-team.jpg" alt="中期项目凯伦桌面对话机器人合照" loading="lazy"><figcaption>中期项目现场合照：右侧同学手持凯伦 · 桌面对话机器人样机</figcaption></figure>
+        </div>
+
         <div class="file-links">
           <a class="file-link" href="期中项目/总结">项目总结</a>
           <a class="file-link" href="期中项目/karen_esp32/karen_esp32.ino">固件源码</a>
@@ -334,9 +339,9 @@ Serial.printf("[%6.1f s] tick=%lu  LED=%s\n",
           <p>把电机、传感器、触摸屏和语音放进同一台机器，做一个会“看物料”的智能传送带。</p>
         </div>
 
-        <span class="project-label">期末项目 · Hackathon 小组作品</span>
+        <span class="project-label">期末项目 · Hackathon 小组作品 · 二等奖</span>
         <h3 class="project-title">智能传送带 · 触控屏换挡与语音控制</h3>
-        <p class="project-lede">一个能自己判断有没有物料的传送带：光电传感器检测不到东西就停，过一会儿试转看看；触摸屏切换三档速度和启停，参数掉电保存。主控是 ESP32-S3，电机由 TB6612FNG 驱动，界面使用 2.4 寸 ILI9341 + XPT2046 触摸屏。Hackathon 中，我们小组把项目进一步扩展为“光敏—声控多感知识别综合智能传送带样机”，计划加入语音指令和电脑端监控。</p>
+        <p class="project-lede">一个能自己判断有没有物料的传送带：光电传感器检测不到东西就停，过一会儿试转看看；触摸屏切换三档速度和启停，参数掉电保存。主控是 ESP32-S3，电机由 TB6612FNG 驱动，界面使用 2.4 寸 ILI9341 + XPT2046 触摸屏。Hackathon 中，我们小组把项目进一步扩展为“光敏—声控多感知识别综合智能传送带样机”，完成了语音换挡、手机热点状态监视和延时关闭，并最终获得了二等奖。</p>
 
         <div class="spec-grid">
           <div class="spec-card"><span>主控</span><strong>ESP32-S3-N16R8<br>16MB Flash + 8MB PSRAM</strong></div>
@@ -403,9 +408,57 @@ Serial.printf("[%6.1f s] tick=%lu  LED=%s\n",
           </div>
         </div>
 
-        <h4 class="subhead">Hackathon 现场</h4>
+        <h4 class="subhead">Hackathon 结果与新增功能</h4>
+        <p class="notice"><strong>结果：二等奖。</strong>奖品是赞助方 Trae 提供的小手办（见下方照片）。Hackathon 期间，我们在原有触摸屏换挡控制的基础上，完成了语音换挡、手机热点状态监视和延时关闭。</p>
+
+        <div class="two-col">
+          <div class="panel">
+            <h4>语音换挡（conveyor_voice V1）</h4>
+            <ul>
+              <li>新增 INMP441 I2S 麦克风，接 ESP32-S3 的 GPIO16/17/18；VDD 接 3.3V，L/R 接 GND。</li>
+              <li>触摸屏标题栏增加 VOICE 按钮：按一下录音 3 秒，上传到电脑端 faster-whisper 识别，再解析成语音指令。</li>
+              <li>支持“一档/二档/三档”“启动”“停止/暂停”，以及“N 分钟后关闭 / 取消延时关闭”；未匹配或否定句不会乱动电机。</li>
+              <li>语音命令调用原有 setGear()、startRequest()、stopRequest()，自动无物停转、停转后周期试转的逻辑保持不变。</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h4>手机热点状态监视</h4>
+            <ul>
+              <li>ESP32 和电脑连接同一个手机热点；ESP32 每秒向电脑服务 POST /status 上报状态。</li>
+              <li>手机或电脑浏览器打开 <code>http://电脑IP:8000/monitor</code>，页面每秒刷新。</li>
+              <li>页面显示：设备在线/离线、STOP/RUN/WAIT/PROBE 状态、光电传感器 OBJECT/EMPTY、当前挡位、PWM、语音阶段、最近一次语音结果、WiFi 状态/IP/RSSI、运行时间。</li>
+              <li>语音识别依赖手机热点和电脑端服务；如果热点或服务不可用，可以回退到触摸屏按钮。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <h4>已验证 / 已实现</h4>
+            <ul>
+              <li>conveyor_voice V1：ESP32 core 3.3.10-cn + TFT_eSPI 2.5.44 编译通过，并通过 COM7 重新烧录 app-only 固件，保留 NVS 和触摸校准。</li>
+              <li>电脑端 /health、/status、/monitor 已在本地测试；ESP32 状态上报成功，监视页面显示设备在线。</li>
+              <li>语音任务在独立 FreeRTOS 任务中，不阻塞电机控制和触摸屏刷新。</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h4>当前限制</h4>
+            <ul>
+              <li>语音回复 / TTS 还没有接（没有额外喇叭），结果主要在屏幕和监视页面显示。</li>
+              <li>一次只说一个动作；“启动并调到一档”这类复合句只会执行其中一个。</li>
+              <li>语音识别依赖热点网络和电脑端模型，可能会误识别；没有匹配时会返回 not recognized，不会乱动电机。</li>
+              <li>热点下电脑 IP 可能变化，演示前以 voice_server.py 启动时打印的 IP 为准。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h4 class="subhead">Hackathon 现场与成果</h4>
         <div class="project-media">
           <figure class="media-card"><img src="assets/img/hackathon-design-card.jpg" alt="Hackathon 项目设计卡 BF-26" loading="lazy"><figcaption>Hackathon 项目设计卡 BF-26：小组名称、HMW、输入输出、两天目标和分工</figcaption></figure>
+          <figure class="media-card"><img src="assets/img/conveyor-final.jpg" alt="最终传送带样机与触摸屏控制盒" loading="lazy"><figcaption>最终传送带样机：皮带、光电传感器、2.4 寸触摸屏控制盒和船型开关</figcaption></figure>
+          <figure class="media-card"><img src="assets/img/conveyor-monitor.jpg" alt="电脑端语音服务与手机热点监视页面" loading="lazy"><figcaption>电脑端语音服务与监视页面：显示 STOP、GEAR 3、传感器 EMPTY、语音结果、ESP32 IP 和 RSSI</figcaption></figure>
+          <figure class="media-card"><img src="assets/img/conveyor-setup.jpg" alt="传送带与笔记本电脑的完整实验台布置" loading="lazy"><figcaption>完整实验台布置：传送带、控制盒、电脑语音服务和监视页面</figcaption></figure>
+          <figure class="media-card"><img src="assets/img/trae-prize.jpg" alt="赞助方 Trae 提供的小手办奖品" loading="lazy"><figcaption>Hackathon 二等奖奖品：赞助方 Trae 提供的小手办</figcaption></figure>
           <figure class="media-card"><img src="assets/img/conveyor-workspace.jpg" alt="传送带样机和面包板接线现场" loading="lazy"><figcaption>实验室桌面上的传送带样机、触摸屏、传感器与面包板接线现场</figcaption></figure>
           <figure class="media-card"><img src="assets/img/hackathon-team.jpg" alt="Hackathon 小组现场合影" loading="lazy"><figcaption>2026-12-19 Hackathon 小组现场合影</figcaption></figure>
         </div>
@@ -465,22 +518,24 @@ Serial.printf("[%6.1f s] tick=%lu  LED=%s\n",
               <li>ESP32-S3 固件：ESP32 core 3.3.10-cn + TFT_eSPI 2.5.44 编译通过。</li>
               <li>触摸校准、三挡 PWM 软启停、自动状态机、设置页参数保存。</li>
               <li>2.4 寸 TFT 面板开窗 DXF：有效区 / 整块玻璃两版，含 4 个 M3 孔位。</li>
+              <li>conveyor_voice V1：语音换挡（INMP441 + faster-whisper）和手机热点 /monitor 状态监视，已通过 COM7 烧录并实测设备在线。</li>
+              <li>Hackathon 小组作品获得<strong>二等奖</strong>。</li>
             </ul>
           </div>
           <div class="panel">
             <h4>下一步</h4>
             <ul>
-              <li>整机接线与逐级上电检查，确认电机、传感器和屏幕共地。</li>
+              <li>整理最终演示视频、接线图和项目文档，方便复现。</li>
               <li>补传感器电平转换、保险丝与总开关，改善安全设计。</li>
-              <li>外壳装配、现场演示与最终视频。</li>
+              <li>继续优化外壳装配和散热，保留现有固件版本。</li>
             </ul>
           </div>
         </div>
 
-        <p class="notice">这个项目让我第一次把“传感器输入—状态判断—电机输出—触摸界面—掉电保存”连成一套完整逻辑。下面两张图是早期网页控制台原型和 2.4 寸 TFT 面板开窗预览，用来记录从开环网页方案到触摸屏方案的演变。</p>
+        <p class="notice">这个项目让我第一次把“传感器输入—状态判断—电机输出—触摸界面—掉电保存”连成一套完整逻辑。下面两张图中，第一张是早期 AI 辅助生成的本地网页模拟原型（未接真机），第二张是 2.4 寸 TFT 面板开窗预览，用来记录从开环网页方案到触摸屏方案的演变。</p>
 
         <div class="project-media">
-          <figure class="media-card"><img src="assets/img/conveyor-web-preview.png" alt="早期传送带网页控制台界面预览" loading="lazy"><figcaption>早期网页控制台原型：快 → 停 → 慢 → 停，开环时序演示</figcaption></figure>
+          <figure class="media-card"><img src="assets/img/conveyor-web-preview.png" alt="早期传送带网页控制台界面预览" loading="lazy"><figcaption>早期 AI 辅助生成的本地网页模拟原型（未接真机）：快 → 停 → 慢 → 停，开环时序演示</figcaption></figure>
           <figure class="media-card"><img src="assets/img/tft24-panel-preview.png" alt="2.4 寸 TFT 面板开窗 DXF 预览" loading="lazy"><figcaption>2.4 寸 TFT 面板开窗 DXF 预览：有效区 38.0×50.2 mm / 整块玻璃 43.2×60.8 mm</figcaption></figure>
         </div>
       </div>
@@ -494,7 +549,7 @@ Serial.printf("[%6.1f s] tick=%lu  LED=%s\n",
         <p>本页为个人学习记录；部分章节为课程学习记录整理，项目细节以仓库内文件为准。感谢这门课让我把想法一点点做成实物。</p>
       </div>
       <div class="footer-meta">
-        <span>最后更新：2026-12-19</span>
+        <span>最后更新：2026-12-20</span>
         <a href="https://github.com/wzs15941291165/wzs" target="_blank" rel="noopener">github.com/wzs15941291165/wzs ↗</a>
         <span>2026 秋季学期 · 集成电路学院</span>
       </div>
